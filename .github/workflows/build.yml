@@ -1,0 +1,22 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat VanGari.zip* > /tmp/g.zip
+          unzip -oq /tmp/g.zip -d game
+          mkdir -p ~/.config ~/.local/share
+          cp -r /root/.config/godot ~/.config/
+          cp -r /root/.local/share/godot ~/.local/share/
+          cd game && mkdir -p build
+          godot --headless --import
+          godot --headless --export-debug Android build/VanGari.apk
+          test -f build/VanGari.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VanGari-apk
+          path: game/build/VanGari.apk
