@@ -12,7 +12,13 @@ jobs:
           mkdir -p ~/.config ~/.local/share
           cp -r /root/.config/godot ~/.config/
           cp -r /root/.local/share/godot ~/.local/share/
+          for f in *.glb; do [ -f "$f" ] && cp "$f" "game/models/$(echo "$f" | tr "A-Z " "a-z_")"; done
           cd game && mkdir -p build
+          mkdir -p assets
+          wget -q -O assets/sky.hdr https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr || rm -f assets/sky.hdr
+          for t in Asphalt004 Ground048 Grass001 CorrugatedSteel005; do
+            wget -q -O /tmp/t.zip "https://ambientcg.com/get?file=${t}_1K-JPG.zip" && unzip -oqj /tmp/t.zip "*_Color.jpg" "*_NormalGL.jpg" -d assets || echo "skipped $t"
+          done
           godot --headless --import
           godot --headless --export-debug Android build/VanGari.apk
           test -f build/VanGari.apk
