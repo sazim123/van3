@@ -16,7 +16,7 @@ jobs:
           cd game && mkdir -p build
           mkdir -p assets
           wget -q -O assets/sky.hdr https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr || rm -f assets/sky.hdr
-          for t in Asphalt004 Ground048 Grass001 CorrugatedSteel005; do
+          for t in CorrugatedSteel005; do
             wget -q -O /tmp/t.zip "https://ambientcg.com/get?file=${t}_1K-JPG.zip" && unzip -oqj /tmp/t.zip "*_Color.jpg" "*_NormalGL.jpg" -d assets || echo "skipped $t"
           done
           godot --headless --import
